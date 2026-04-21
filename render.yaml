@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ai-animation-backend
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: GROQ_API_KEY
+        sync: false          # you paste this manually in Render dashboard
+      - key: ALLOWED_ORIGINS
+        sync: false          # paste your Netlify URL here e.g. https://your-app.netlify.app
